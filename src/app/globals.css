@@ -1,22 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #15181c;
+  --color-metal: #c8cdd3;
+  --color-paper: #ffffff;
+  --color-night: #15181c;
+  --color-accent: #24407f;
+  --color-idle: #c8cdd3;
+  --color-line: #cdd2d9;
+  --hero-trace: #ffffff;
+  --hero-guide: #b4c1df;
+  --hero-handle: #8fa3cf;
+  --hero-code: #15181c;
+  --hero-code-fill: #1d3468;
+  --hero-tint: ;
+  --color-mist: #cdd2d9;
+  --color-cobalt: #24407f;
+  --color-soft: #4c545f;
+  --color-rule: #a3abb5;
+  --color-faint: #8a93a0;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Modo oscuro: cambian los valores, no las clases */
+[data-theme='dark'] {
+  --color-ink: #eceef0;
+  --color-metal: #17191b;
+  --color-paper: #1d2023;
+  --color-night: #0c0d0e;
+  --color-accent: #c3c9d0;
+  --color-cobalt: #343a42;
+  --color-idle: #3a3f45;
+  --color-line: #33383d;
+  --color-soft: #a4abb3;
+  --color-rule: #454b52;
+  --hero-trace: #212529;
+  --hero-guide: #3a4047;
+  --hero-handle: #767f8a;
+  --hero-code: #0c0d0e;
+  --hero-code-fill: #3d444d;
+  --hero-tint: #808080;
+  --trace-filter: grayscale(1) invert(1) brightness(1.1);
+  color-scheme: dark;
 }
 
 html {
@@ -24,7 +49,206 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-metal);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.on-dark :focus-visible {
+  outline-color: #fff;
+}
+
+.display {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* El encabezado toma el contraste de lo que tenga detrás: trazo, código o producto */
+.header-overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.nav-link {
+  pointer-events: auto;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.header-overlay :focus-visible {
+  outline-color: #fff;
+}
+
+.hero:has(.hero-range:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+/* Trazo a la izquierda de --x, producto a la derecha */
+.scrub {
+  --edge: 24px;
+  --at: calc(var(--edge) + (100% - var(--edge) * 2) * var(--x));
+}
+
+.scrub-trace {
+  clip-path: inset(0 calc(100% - var(--at)) 0 0);
+}
+
+.scrub-product {
+  clip-path: inset(0 0 0 var(--at));
+}
+
+.scrub-line {
+  position: absolute;
+  inset: -14px auto -14px var(--at);
+  width: 1px;
+  background: var(--color-ink);
+  pointer-events: none;
+}
+
+.scrub-knob {
+  position: absolute;
+  bottom: 48px;
+  left: -23px;
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+
+/* Los trazos son azul oscuro; en modo oscuro toman el tono de la paleta */
+[data-theme='dark'] :is(.scrub-trace img, .portrait-trace) {
+  filter: var(--trace-filter);
+}
+
+/* Guías a la altura de los bloques de la pantalla */
+.phone-guides .scrub-trace {
+  background: linear-gradient(var(--hero-handle), var(--hero-handle)) 0 21% / 100% 1px, linear-gradient(var(--hero-handle), var(--hero-handle)) 0 73.2% / 100% 1px,
+    linear-gradient(var(--hero-handle), var(--hero-handle)) 0 87.7% / 100% 1px, linear-gradient(var(--hero-handle), var(--hero-handle)) 0 96.2% / 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.scrub-range,
+.timeline-range {
+  appearance: none;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.scrub-range::-webkit-slider-runnable-track,
+.timeline-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.scrub-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 48px;
+  height: 100%;
+  background: transparent;
+}
+
+.scrub-range::-moz-range-thumb {
+  width: 48px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.timeline-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 100%;
+  background: transparent;
+}
+
+.timeline-range::-moz-range-thumb {
+  width: 24px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.scrub-range:focus-visible,
+.timeline-range:focus-visible {
+  outline: none;
+}
+
+.scrub:has(.scrub-range:focus-visible) .scrub-knob,
+.timeline:has(.timeline-range:focus-visible) .timeline-knob {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.skill {
+  padding-block: 0.3rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+button.skill {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+button.skill:hover,
+button.skill[aria-pressed='true'] {
+  text-decoration-color: #fff;
+  text-decoration-thickness: 3px;
+}
+
+.timeline-tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 46px;
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portrait-photo {
+  clip-path: inset(0 0 calc(100% - var(--cut)) 0);
+  transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portrait-line {
+  position: absolute;
+  inset: var(--cut) -14px auto;
+  height: 1px;
+  background: var(--color-ink);
+  transition: top 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .timeline-tick,
+  .portrait-photo,
+  .portrait-line {
+    transition: none;
+  }
 }

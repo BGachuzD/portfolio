@@ -1,110 +1,125 @@
-import TechBadges from "@/components/projects/tech-badges";
-import { Locale } from "@/content/types";
-import { getProjectBySlug } from "@/lib/content";
-import { getTranslations } from "next-intl/server";
-import { notFound } from "next/navigation";
+import type {Metadata} from 'next';
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
 
-export default async function ProjectDetailPage({ params }: { params: Promise<{locale: Locale; slug: string}> }) {
+import Award from '@/components/award';
+import Header from '@/components/header';
+import ProjectVisual from '@/components/project-visual';
+import {projects} from '@/content/projects';
+import type {Locale} from '@/content/types';
+import {getNextProject, getProjectBySlug, projectName} from '@/lib/content';
+
+type Props = {params: Promise<{locale: Locale; slug: string}>};
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map(({slug}) => ({slug}));
+}
+
+export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {locale, slug} = await params;
-  const t = await getTranslations('projects');
   const project = getProjectBySlug(slug);
+  if (!project) return {};
+  const path = `/projects/${slug}`;
 
-  if (!project) {
-    notFound();
-  }
+  return {
+    title: projectName(project, locale),
+    description: project.summary[locale],
+    alternates: {
+      canonical: `/${locale}${path}`,
+      languages: {es: `/es${path}`, en: `/en${path}`, 'x-default': `/es${path}`}
+    },
+    openGraph: {
+      title: projectName(project, locale),
+      description: project.summary[locale],
+      url: `/${locale}${path}`,
+      images: [{url: '/images/og.png', width: 1200, height: 630, alt: projectName(project, locale)}]
+    }
+  };
+}
 
-  const links = project.links ?? [];
+export default async function ProjectPage({params}: Props) {
+  const {locale, slug} = await params;
+  setRequestLocale(locale);
+  const project = getProjectBySlug(slug);
+  if (!project) notFound();
+
+  const t = await getTranslations({locale, namespace: 'projects'});
+  const next = getNextProject(slug);
+  const wrap = 'mx-auto max-w-324 px-5 sm:px-8';
 
   return (
-    <main className="min-h-screen bg-white dark:bg-neutral-950 pt-20">
-      <section className="border-b border-neutral-100 dark:border-neutral-900 bg-neutral-50/50 dark:bg-neutral-900/20 py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <h1 className="text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white sm:text-6xl">
-                {project.name}
-              </h1>
-              <p className="mt-6 text-xl leading-relaxed text-neutral-600 dark:text-neutral-400">
-                {project.summary[locale]}
-              </p>
-              <div className="mt-8">
-                <TechBadges stack={project.stack} />
-              </div>
-            </div>
-
-            {
-              links.length > 0 && (
-                <div className="flex flex-wrap gap-4">
-                  {links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block rounded-full bg-neutral-900 text-white px-5 py-3 text-sm font-medium transition-colors hover:bg-neutral-800"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )
-            }
-          </div>
+    <>
+      <Header locale={locale} />
+      <main id="content">
+        <div className={`${wrap} pt-14 pb-16 sm:pt-20`}>
+          <h1 className="display text-[clamp(2.75rem,8vw,7rem)]">{projectName(project, locale)}</h1>
+          <p className="mt-4 text-xl font-semibold text-accent">{project.kind[locale]}</p>
+          <p className="mt-7 max-w-[34em] text-xl sm:text-2xl sm:leading-snug">{project.summary[locale]}</p>
+          {project.links?.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener"
+              className="mt-8 inline-block bg-ink px-6 py-3.5 font-semibold text-paper hover:bg-cobalt hover:text-white"
+            >
+              {link.label[locale]}
+            </a>
+          ))}
         </div>
-      </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
-        <div className="grid gap-16 lg:grid-cols-12">
-          
-          <div className="lg:col-span-4 space-y-12">
-            <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500">
-                {t('role')}
-              </h2>
-              <p className="mt-4 text-lg font-medium text-neutral-900 dark:text-neutral-200">
-                {project.role[locale]}
-              </p>
+        {project.visuals && (
+          <div className={`${wrap} pb-16 sm:pb-20`}>
+            <div className="flex max-w-272 flex-col gap-16">
+              {project.visuals.map((v, i) => <ProjectVisual key={i} visual={v} locale={locale} />)}
             </div>
+          </div>
+        )}
 
-            <div className="rounded-3xl bg-neutral-50 dark:bg-neutral-900/50 p-8 border border-neutral-100 dark:border-neutral-800">
-              <h3 className="text-sm font-bold text-neutral-950 dark:text-white mb-4">Stack Principal</h3>
-              <ul className="space-y-3">
-                {project.stack.slice(0, 4).map((s) => (
-                  <li key={s} className="flex items-center text-sm text-neutral-600 dark:text-neutral-400">
-                    <span className="mr-3 h-1.5 w-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600" />
-                    {s}
-                  </li>
+        <section className="bg-paper">
+          <div className={`${wrap} grid gap-x-20 gap-y-12 py-20 lg:grid-cols-[2fr_3fr]`}>
+            <dl className="flex flex-col gap-8">
+              <div>
+                <dt className="font-semibold">{t('role')}</dt>
+                <dd className="mt-1">{project.role[locale]}</dd>
+              </div>
+              {project.stack.length > 0 && (
+                <div>
+                  <dt className="font-semibold">{t('stack')}</dt>
+                  <dd className="mt-1">{project.stack.join(', ')}</dd>
+                </div>
+              )}
+            </dl>
+            <div>
+              <h2 className="display text-[clamp(2rem,3.6vw,3rem)]">{t('contributions')}</h2>
+              <ul className="mt-6">
+                {project.contributions[locale].map((item) => (
+                  <li key={item} className="border-t border-line py-4 text-xl">{item}</li>
                 ))}
               </ul>
             </div>
           </div>
+        </section>
 
-          <div className="lg:col-span-8">
-            <h2 className="text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
-              {t('highlights')}
-            </h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              {project.highlights[locale].map((h, i) => (
-                <div key={i} className="group relative rounded-2xl border border-neutral-100 dark:border-neutral-800 p-6 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900/50">
-                  <span className="absolute -top-3 -left-3 flex h-8 w-8 items-center justify-center rounded-full bg-white dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 text-xs font-bold shadow-sm dark:text-white">
-                    {i + 1}
-                  </span>
-                  <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed">
-                    {h}
-                  </p>
-                </div>
-              ))}
-            </div>
+        {project.award && (
+          <section className={`${wrap} py-16`}>
+            <div className="max-w-160"><Award locale={locale} /></div>
+          </section>
+        )}
 
-            {/* <div className="mt-16 aspect-video w-full overflow-hidden rounded-[2.5rem] bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-inner flex items-center justify-center">
-              <p className="text-sm font-medium text-neutral-400 uppercase tracking-widest">
-                Mockup / Image Placeholder
-              </p>
-            </div> */}
+        <nav aria-label={t('next')} className="on-dark bg-night text-white">
+          <div className={`${wrap} flex flex-wrap items-end justify-between gap-x-12 gap-y-6 py-16`}>
+            <Link href={`/${locale}/projects/${next.slug}`} className="group">
+              <span className="block text-mist">{t('next')}</span>
+              <span className="display mt-1 block text-[clamp(2.25rem,4.4vw,3.75rem)] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-8">{projectName(next, locale)}</span>
+            </Link>
+            <Link href={`/${locale}#projects`} className="py-2.5 underline underline-offset-4">{t('all')}</Link>
           </div>
-          
-        </div>
-      </section>
-    </main>
+        </nav>
+      </main>
+    </>
   );
 }

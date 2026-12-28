@@ -1,25 +1,24 @@
-import PageWrapper from '@/motion/page-wrapper';
-import Hero from '@/components/hero/hero';
-import {getFeaturedProjects} from '@/lib/content';
-import type {Locale} from '@/content/types';
-import ProjectsSection from '@/components/sections/projects-section';
-import AboutSection from '@/components/sections/about-section';
-import ContactSection from '@/components/sections/contact-section';
+import {setRequestLocale} from 'next-intl/server';
 
-export default async function HomePage({
-  params
-}: {
-  params: Promise<{locale: Locale}>;
-}) {
+import Experience from '@/components/experience';
+import Header from '@/components/header';
+import Hero from '@/components/hero';
+import Projects from '@/components/projects';
+import Skills from '@/components/skills';
+import type {Locale} from '@/content/types';
+
+export default async function HomePage({params}: {params: Promise<{locale: Locale}>}) {
   const {locale} = await params;
-  const featured = getFeaturedProjects();
+  setRequestLocale(locale);
 
   return (
-    <PageWrapper>
-      <Hero />
-      <ProjectsSection locale={locale} items={featured} />
-      <AboutSection locale={locale} />
-      <ContactSection locale={locale} />
-    </PageWrapper>
+    <main id="content">
+      <Hero>
+        <Header locale={locale} overlay />
+      </Hero>
+      <Projects locale={locale} />
+      <Skills locale={locale} />
+      <Experience locale={locale} />
+    </main>
   );
 }

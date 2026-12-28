@@ -1,23 +1,20 @@
-import type {Locale, Project} from '@/content/types';
 import {projects} from '@/content/projects';
+import type {Locale, Project} from '@/content/types';
 
-export function getProjects(): Project[] {
-  return projects.slice();
+export const projectName = (p: Project, locale: Locale) => p.title?.[locale] ?? p.name;
+
+export function getProjectBySlug(slug: string) {
+  return projects.find((p) => p.slug === slug);
 }
 
-export function getFeaturedProjects(): Project[] {
-  return projects.filter(p => p.featured);
+export function getNextProject(slug: string) {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i + 1) % projects.length];
 }
 
-export function getProjectBySlug(slug: string): Project | undefined {
-  return projects.find(p => p.slug === slug);
-}
-
-export function localizeProject(project: Project, locale: Locale) {
-  return {
-    ...project,
-    summary: project.summary[locale],
-    role: project.role[locale],
-    highlights: project.highlights[locale]
-  };
+/** Nombres de los proyectos que usan una tecnología. */
+export function getProjectsUsing(skill: string, locale: Locale) {
+  return projects
+    .filter(({stack}) => stack.some((s) => s === skill))
+    .map((p) => ({slug: p.slug, name: projectName(p, locale)}));
 }

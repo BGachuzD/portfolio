@@ -1,42 +1,65 @@
 {
-  "nav": {
-    "home": "Home",
-    "projects": "Projects",
-    "about": "About",
-    "contact": "Contact"
+  "meta": {
+    "title": "Brayan Gachuz, frontend and full-stack developer",
+    "description": "Frontend and full-stack developer with more than 4 years in React, Next.js and TypeScript. Part of the Creare Ride team, first place at YucaTech 2026."
   },
-  "home": {
-    "eyebrow": "Fullstack with a Frontend soul",
-    "headline": "Brayan Gachuz — Fullstack Developer focused on Frontend",
-    "subheadline": "I build web and mobile products with performance, UX, and maintainability in mind. I’ve led and delivered scalable interfaces, microservice integrations, and multi-tenant architecture end to end.",
-    "ctaPrimary": "View projects",
-    "ctaSecondary": "Let’s talk",
-    "ctaResume": "Download CV",
-    "panelTitle": "Current focus",
-    "panelItem1": "UI/UX: interface design, animation, and reusable components with clear standards.",
-    "panelItem2": "Architecture: multi-tenant, REST APIs, real-time (Firebase), and SQL/NoSQL modeling.",
-    "panelItem3": "Delivery: Bitbucket Pipelines, Docker/Portainer, automated deployments, and pipeline monitoring."
+  "nav": {
+    "skip": "Skip to content",
+    "projects": "Projects",
+    "experience": "Experience",
+    "cv": "CV",
+    "switch": "Español",
+    "main": "Main",
+    "skills": "Skills",
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
+  "hero": {
+    "slider": "Move the code band between the outline and the product",
+    "trace": "Outline,",
+    "code": "code,",
+    "product": "product",
+    "body": "Frontend and full-stack developer with more than 4 years in React, Next.js and TypeScript. I take care of all three.",
+    "hint": "Move the band, or grab a node and bend the letter."
+  },
+  "award": {
+    "title": "First place at YucaTech 2026",
+    "body": "The team won the Elevator Pitch Hour. The platform passed 10,000 active users in February 2026.",
+    "news": "Read about the award (Spanish)",
+    "team": "Meet the team in the UAEH article (Spanish)"
   },
   "projects": {
-    "title": "Projects",
-    "subtitle": "Selected work across web, mobile, and fullstack solutions (products, platforms, and internal systems).",
-    "featured": "Featured",
-    "view": "View details",
-    "role": "Role",
-    "highlights": "Highlights",
-    "filterLabel": "Filter by technology",
-    "filterAll": "All",
-    "viewAll": "View all projects",
-    "allTitle": "All projects",
-    "allSubtitle": "A comprehensive list of my web, mobile, and fullstack projects."
+    "title": "Projects, from outline to product",
+    "intro": "Move the line across each image to see the outlines and the result.",
+    "compare": "Compare the outline with the real screen",
+    "split": "Compare the single application with its separate modules",
+    "view": "View project",
+    "role": "My role",
+    "contributions": "What I did",
+    "stack": "Technologies",
+    "next": "Next project",
+    "all": "All projects",
+    "visit": "Visit the {name} site",
+    "sites": "Choose a site"
   },
-  "about": {
-    "title": "A bit about me",
-    "body": "I’m a Frontend/Fullstack developer with 4+ years building web and mobile applications with React, Next.js, and React Native (Expo). I specialize in UI architecture, scalable component systems, and performance optimization for high-demand products. I’ve worked with microservices and complex data flows, including real-time integrations with Firebase, and I also get involved in delivery: CI/CD, Docker, and automated deployments. I like leaving strong foundations (standards, best practices, and a solid DX) so teams can move fast without sacrificing quality."
+  "skills": {
+    "title": "Skills",
+    "usedIn": "Where I used {skill}:"
+  },
+  "experience": {
+    "title": "Experience, to scale",
+    "intro": "Each bar is as long as the work lasted. Move the line to see what I was doing each month.",
+    "month": "Month",
+    "portrait": "Portrait of Brayan Gachuz",
+    "about": "Bachelor’s degree in Computer Science from UAEH. Based in Tecámac, State of Mexico."
   },
   "contact": {
-    "title": "Contact",
-    "body": "If you’d like to talk about a role, a project, or a collaboration, send me a message and we’ll schedule a call.",
-    "cta": "Send email"
+    "title": "Let’s build something",
+    "cv": "CV"
+  },
+  "notFound": {
+    "title": "This page doesn’t exist",
+    "body": "The link may be mistyped, or the page has moved.",
+    "home": "Go to the home page"
   }
 }

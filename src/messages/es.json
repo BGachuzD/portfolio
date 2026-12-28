@@ -1,42 +1,65 @@
 {
-  "nav": {
-    "home": "Inicio",
-    "projects": "Proyectos",
-    "about": "Sobre mí",
-    "contact": "Contacto"
+  "meta": {
+    "title": "Brayan Gachuz, desarrollador frontend y full-stack",
+    "description": "Desarrollador frontend y full-stack con más de 4 años en React, Next.js y TypeScript. Parte del equipo de Creare Ride, primer lugar en YucaTech 2026."
   },
-  "home": {
-    "eyebrow": "Fullstack con alma de Frontend",
-    "headline": "Brayan Gachuz Dev Fullstack enfocado en Frontend",
-    "subheadline": "Construyo productos web y móviles con performance, UX y mantenibilidad. He liderado e implementado interfaces escalables, integraciones con microservicios y arquitectura multi-tenant, de inicio a fin.",
-    "ctaPrimary": "Ver proyectos",
-    "ctaSecondary": "Hablemos",
-    "ctaResume": "Descargar CV",
-    "panelTitle": "Enfoque actual",
-    "panelItem1": "UI/UX: diseño de interfaces, animación y componentes reutilizables con estándares claros.",
-    "panelItem2": "Arquitectura: multi-tenant, APIs REST, tiempo real (Firebase) y modelado SQL/NoSQL.",
-    "panelItem3": "Entrega: Bitbucket Pipelines, Docker/Portainer, despliegues automatizados y monitoreo del flujo."
+  "nav": {
+    "skip": "Saltar al contenido",
+    "projects": "Proyectos",
+    "experience": "Trayectoria",
+    "cv": "CV",
+    "switch": "English",
+    "main": "Principal",
+    "skills": "Skills",
+    "toDark": "Cambiar a modo oscuro",
+    "toLight": "Cambiar a modo claro"
+  },
+  "hero": {
+    "slider": "Mueve la franja de código entre el trazo y el producto",
+    "trace": "Trazo,",
+    "code": "código,",
+    "product": "producto",
+    "body": "Desarrollador frontend y full-stack, con más de 4 años en React, Next.js y TypeScript. Me ocupo de las tres partes.",
+    "hint": "Mueve la franja, o toma un nodo y deforma la letra."
+  },
+  "award": {
+    "title": "Primer lugar en YucaTech 2026",
+    "body": "El equipo ganó el Elevator Pitch Hour. La plataforma superó los 10 mil usuarios activos en febrero de 2026.",
+    "news": "Leer la nota del premio",
+    "team": "Ver al equipo en la nota de la UAEH"
   },
   "projects": {
-    "title": "Proyectos",
-    "subtitle": "Trabajo seleccionado en web, mobile y soluciones fullstack (producto, plataformas y sistemas internos).",
-    "featured": "Destacados",
-    "view": "Ver detalle",
-    "role": "Rol",
-    "highlights": "Lo más relevante",
-    "filterLabel": "Filtrar por tecnología",
-    "filterAll": "Todo",
-    "viewAll": "Ver todos los proyectos",
-    "allTitle": "Todos los proyectos",
-    "allSubtitle": "Lista completa de mis proyectos web, mobile y fullstack."
+    "title": "Proyectos, del trazo al producto",
+    "intro": "Mueve la línea sobre cada imagen para ver los contornos y el resultado.",
+    "compare": "Compara el trazo con la pantalla real",
+    "split": "Compara la aplicación de una pieza con sus módulos separados",
+    "view": "Ver proyecto",
+    "role": "Mi rol",
+    "contributions": "Lo que hice",
+    "stack": "Tecnologías",
+    "next": "Siguiente proyecto",
+    "all": "Todos los proyectos",
+    "visit": "Ver el sitio de {name}",
+    "sites": "Elige un sitio"
   },
-  "about": {
-    "title": "Un poco sobre mí",
-    "body": "Soy desarrollador Frontend/Fullstack con más de 4 años construyendo aplicaciones web y móviles con React, Next.js y React Native (Expo). Me especializo en arquitectura de interfaces, componentes escalables y optimización de performance para productos de alta demanda. He trabajado con microservicios y flujos de datos complejos, incluyendo integraciones en tiempo real con Firebase, y también me involucro en la parte de entrega: CI/CD, Docker y despliegues automatizados. Me gusta dejar bases sólidas (estándares, buenas prácticas y DX) para que el equipo avance rápido sin sacrificar calidad."
+  "skills": {
+    "title": "Skills",
+    "usedIn": "Dónde usé {skill}:"
+  },
+  "experience": {
+    "title": "Trayectoria, a escala",
+    "intro": "Cada barra mide lo que duró. Mueve la línea para ver qué hacía en cada mes.",
+    "month": "Mes",
+    "portrait": "Retrato de Brayan Gachuz",
+    "about": "Licenciado en Ciencias Computacionales por la UAEH, con cédula. Vivo en Tecámac, Estado de México."
   },
   "contact": {
-    "title": "Contacto",
-    "body": "Si quieres hablar de una vacante, un proyecto o una colaboración, escríbeme y coordinamos una llamada.",
-    "cta": "Enviar correo"
+    "title": "Construyamos algo",
+    "cv": "CV"
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "body": "El enlace puede estar mal escrito o la página cambió de lugar.",
+    "home": "Ir al inicio"
   }
 }
